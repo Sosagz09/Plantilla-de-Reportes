@@ -1,4 +1,4 @@
-# 📱 Flynet Cuadrilla
+# App Web Cuadrilla
 
 > Generador de reportes diarios para técnicos de campo
 
@@ -12,24 +12,24 @@
 
 App web móvil para técnicos de campo. Permite registrar visitas conforme avanza el día y generar un reporte formateado listo para enviar al grupo de WhatsApp — sin tener que recordar nombres al final del turno.
 
-**🔗 Live:** [flynet-rpt.netlify.app](https://flynet-rpt.netlify.app)
+**Live:** [flynet-rpt.netlify.app](https://flynet-rpt.netlify.app)
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-- **➕ Agregar rápido** — registra un cliente en segundos: nombre, categoría y nota opcional
-- **🔍 Autocompletado** — sugiere nombres del historial mientras escribes
-- **📋 Log del día** — muestra todos los registros en tiempo real con hora exacta
-- **📄 Resumen** — vista agrupada por tipo de actividad lista para revisar
-- **⚙️ Configuración** — activa/desactiva categorías y agrega tipos personalizados
-- **🗂 Historial** — guarda los últimos 30 reportes con CRUD completo
-- **🌙 Modo oscuro/claro** — se recuerda tu preferencia
-- **💾 Sin servidor** — todo se guarda en el navegador con `localStorage`
+- **Agregar rápido** — registra un cliente en segundos: nombre, categoría y nota opcional
+- **Autocompletado** — sugiere nombres del historial mientras escribes
+- **Log del día** — muestra todos los registros en tiempo real con hora exacta
+- **Resumen** — vista agrupada por tipo de actividad lista para revisar
+- **Configuración** — activa/desactiva categorías y agrega tipos personalizados
+- **Historial** — guarda los últimos 30 reportes con CRUD completo
+- **Modo oscuro/claro** — se recuerda tu preferencia
+- **Sin servidor** — todo se guarda en el navegador con `localStorage`
 
 ---
 
-## 📋 Formato del reporte
+## Formato del reporte
 
 ```
 ━━━━━━━━━━━━━━━━━
@@ -52,9 +52,9 @@ App web móvil para técnicos de campo. Permite registrar visitas conforme avanz
 
 ---
 
-## 🗂 Categorías disponibles
+## Categorías disponibles
 
-| Emoji | Actividad |
+| Icono | Actividad |
 |-------|-----------|
 | 🛜 | Soporte de Internet |
 | 📺 | Soporte de IPTV |
@@ -73,7 +73,7 @@ App web móvil para técnicos de campo. Permite registrar visitas conforme avanz
 
 ---
 
-## 🚀 Deploy
+## Deploy
 
 El proyecto es HTML/CSS/JS puro — sin dependencias ni build steps.
 
@@ -85,7 +85,7 @@ Cualquier push a `main` actualiza la app en producción en menos de 30 segundos.
 
 ---
 
-## 🛠 Stack
+## Stack
 
 - HTML · CSS · Vanilla JS
 - `localStorage` para persistencia
@@ -94,7 +94,7 @@ Cualquier push a `main` actualiza la app en producción en menos de 30 segundos.
 
 ---
 
-## 👤 Autor
+## Autor
 
 **Daniel Sosa** — Soporte Técnico e infraestructura  
 Técnico de campo · Redes · Fibra óptica · Mikrotik · Cisco
