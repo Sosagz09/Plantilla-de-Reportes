@@ -42,7 +42,7 @@ App web móvil para técnicos de campo. Permite registrar visitas conforme avanz
 
 *🏠Instalacion de Servicio*
 ├Juan Carlos Pérez López
-└Ana García (con Flynet Security)
+└Ana García
 
 *🛜Soporte de Internet*
 └José Guadalupe García

@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" id="theme-color-meta" content="#1c2733">
-<title>Reporte Cuadrilla · Flynet</title>
+<title>Reporte Cuadrilla </title>
 <style>
 :root{--green:#25d366;--green-d:#128c7e;--radius:14px;--radius-sm:9px;}
 [data-theme="dark"]{--bg:#0e1621;--surface:#1c2733;--surface2:#243040;--border:#2a3942;--text:#e9edef;--muted:#8696a0;--red:#ff4d6d;}
@@ -171,7 +171,6 @@ textarea{resize:none;line-height:1.6;}
   <div class="topbar-icon">🔧</div>
   <div>
     <div class="topbar-title">Reporte Cuadrilla</div>
-    <div class="topbar-sub">Flynet · Brigada Occidente</div>
   </div>
   <div class="topbar-actions">
     <div class="save-dot" id="save-dot"></div>
@@ -207,7 +206,7 @@ textarea{resize:none;line-height:1.6;}
     <!-- Nota opcional -->
     <div class="fg note-inp">
       <label>Nota / observación (opcional)</label>
-      <input type="text" id="quick-note" placeholder="Ej: sin señal, pendiente visita, Flynet Security..." autocomplete="off">
+      <input type="text" id="quick-note" placeholder="Ej: sin energia, pendiente visita, reagendado..." autocomplete="off">
     </div>
 
     <!-- Selector de categoría -->
@@ -235,7 +234,7 @@ textarea{resize:none;line-height:1.6;}
     <div class="card-title">👤 Datos del reporte</div>
     <div class="row2">
       <div class="fg"><label>Supervisor</label><input type="text" id="supervisor" placeholder="Daniel Sosa" oninput="autosave()"></div>
-      <div class="fg"><label>Técnico</label><input type="text" id="tecnico" placeholder="Kevin Martínez" oninput="autosave()"></div>
+      <div class="fg"><label>Técnico</label><input type="text" id="tecnico" placeholder="Nombre Apellido" oninput="autosave()"></div>
     </div>
     <div class="fg">
       <label>Fecha</label>
@@ -246,7 +245,7 @@ textarea{resize:none;line-height:1.6;}
     </div>
     <div class="fg">
       <label>Técnicos adicionales (uno por línea)</label>
-      <textarea id="extra-tec" placeholder="Widman Lucha" style="height:52px;min-height:0" oninput="autosave()"></textarea>
+      <textarea id="extra-tec" placeholder="Nombre Apellido" style="height:52px;min-height:0" oninput="autosave()"></textarea>
     </div>
   </div>
   <div id="resumen-sections"></div>
@@ -341,11 +340,11 @@ const BASE_CAT = [
 const getAllCat = () => [...BASE_CAT, ...state.customTypes];
 
 // ── STATE ─────────────────────────────────────────────
-const SK = 'flynet_v4';
-const HK = 'flynet_hist_v4';
+const SK = 'vizcatv_v4';
+const HK = 'vizcatv_hist_v4';
 
 let state = {
-  supervisor:'Daniel Sosa', tecnico:'Kevin Martínez', extraTec:'', fecha:'',
+  supervisor:'Daniel Sosa', tecnico:'', extraTec:'', fecha:'',
   visibleCats: BASE_CAT.map(c=>c.id), // which cats show in quick-add grid
   customTypes:[], bank:[], theme:'dark'
 };
@@ -358,12 +357,12 @@ let acIndex = -1;
 
 function loadAll(){
   try{const r=localStorage.getItem(SK); if(r) state={...state,...JSON.parse(r)};}catch(e){}
-  try{const r=localStorage.getItem('flynet_log_v4'); if(r) log=JSON.parse(r);}catch(e){}
+  try{const r=localStorage.getItem('vizcatv_log_v4'); if(r) log=JSON.parse(r);}catch(e){}
   try{const r=localStorage.getItem(HK); if(r) historial=JSON.parse(r);}catch(e){}
 }
 function persist(){
   try{localStorage.setItem(SK,JSON.stringify(state));}catch(e){}
-  try{localStorage.setItem('flynet_log_v4',JSON.stringify(log));}catch(e){}
+  try{localStorage.setItem('vizcatv_log_v4',JSON.stringify(log));}catch(e){}
   flashSave();
 }
 function persistHist(){try{localStorage.setItem(HK,JSON.stringify(historial));}catch(e){}}
@@ -433,10 +432,12 @@ function quickAdd(){
   if(!name||!selectedCatId)return;
   const entry={id:Date.now(), catId:selectedCatId, name, note, time:new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})};
   log.push(entry);
+  
   // add to bank
   if(!state.bank.includes(name)) state.bank.push(name);
   if(state.bank.length>150) state.bank=state.bank.slice(-150);
   persist();
+ 
   // clear form
   document.getElementById('quick-name').value='';
   document.getElementById('quick-note').value='';
