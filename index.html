@@ -254,21 +254,80 @@ textarea{resize:none;line-height:1.6;}
 
 <!-- ── TAB: CONFIG ── -->
 <div class="page" id="page-config">
-<div class="main">
-  <div class="card">
-    <div class="card-title">📋 Actividades visibles <span class="badge" id="active-count">0</span></div>
-    <div class="catalog" id="catalog"></div>
-    <div class="divider"></div>
-    <div class="sec-label-sm">Agregar tipo personalizado</div>
-    <div class="add-custom-row">
-      <input class="emoji-inp" type="text" id="custom-icon" placeholder="📌" maxlength="6">
-      <input class="add-custom-input" type="text" id="custom-label" placeholder="Nombre del tipo..." onkeydown="if(event.key==='Enter')addCustomType()">
-      <button class="add-custom-btn" onclick="addCustomType()">+</button>
+  <div class="main">
+    <div class="card">
+      <div class="card-title">📋 Actividades visibles <span class="badge" id="active-count">0</span></div>
+      <div class="catalog" id="catalog"></div>
+      <div class="divider"></div>
+      <div class="sec-label-sm">Agregar tipo personalizado</div>
+      <div class="add-custom-row">
+        <input class="emoji-inp" type="text" id="custom-icon" placeholder="📌" maxlength="6">
+        <input class="add-custom-input" type="text" id="custom-label" placeholder="Nombre del tipo..." onkeydown="if(event.key==='Enter')addCustomType()">
+        <button class="add-custom-btn" onclick="addCustomType()">+</button>
+      </div>
+      <div class="custom-tags" id="custom-tags"></div>
     </div>
-    <div class="custom-tags" id="custom-tags"></div>
   </div>
-</div>
-</div>
+  </div>
+  
+  <style>
+
+.add-custom-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .emoji-inp {
+    width: 45px !important;
+    min-width: 45px !important;
+    max-width: 45px !important;
+    flex: 0 0 45px !important;
+    text-align: center;
+    font-size: 18px;
+    padding: 8px 4px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+  }
+  
+  .add-custom-input {
+    flex: 1 !important;
+    min-width: 120px;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  
+  .add-custom-btn {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background-color: #af4c4c;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .add-custom-btn:hover {
+    background-color: #45a049;
+  }
+  
+  .emoji-inp:focus,
+  .add-custom-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+  }
+  </style>
 
 <!-- ── TAB: HISTORIAL ── -->
 <div class="page" id="page-historial">
